@@ -62,6 +62,7 @@ def proses(bgr):
 st.set_page_config(page_title="Deteksi Jalan Berlubang", page_icon="🛣️")
 st.title("Deteksi Jalan Berlubang")
 st.caption("GLCM + fitur bentuk + KNN. Prototipe tugas kuliah, dilatih dari "
+           "10 citra saja, jadi hasilnya bisa keliru.")
 
 berkas = st.file_uploader("Unggah foto jalan", type=["jpg", "jpeg", "png", "bmp", "webp"])
 if berkas:
