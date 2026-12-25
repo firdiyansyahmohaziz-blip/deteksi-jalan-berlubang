@@ -61,10 +61,27 @@ def proses(bgr):
 
 st.set_page_config(page_title="Deteksi Jalan Berlubang", page_icon="🛣️")
 st.title("Deteksi Jalan Berlubang")
-st.caption("GLCM + fitur bentuk + KNN. Prototipe tugas kuliah, dilatih dari "
-           "10 citra saja, jadi hasilnya bisa keliru.")
+st.subheader("Sistem Identifikasi Kondisi Jalan Berbasis Pengolahan Citra Digital")
+st.write(
+    "Aplikasi ini dirancang untuk membantu mengidentifikasi kondisi permukaan "
+    "jalan berdasarkan citra digital. Proses identifikasi dilakukan melalui "
+    "ekstraksi fitur tekstur menggunakan Gray Level Co-occurrence Matrix (GLCM), "
+    "fitur bentuk, serta klasifikasi menggunakan algoritma K-Nearest Neighbors (KNN)."
+)
+st.caption("Prototipe tugas kuliah, dilatih dari 10 citra saja, jadi hasilnya bisa keliru.")
 
 berkas = st.file_uploader("Unggah foto jalan", type=["jpg", "jpeg", "png", "bmp", "webp"])
+
+st.markdown("""
+#### Bagaimana cara menggunakan aplikasi?
+1. Siapkan foto permukaan jalan yang ingin diperiksa.
+2. Unggah gambar melalui tombol **Upload** di atas.
+3. Tunggu sistem melakukan proses pengolahan citra dan ekstraksi fitur.
+4. Lihat hasil klasifikasi untuk mengetahui kondisi jalan.
+
+Gunakan gambar jalan dengan pencahayaan dan fokus yang cukup agar karakteristik permukaan jalan dapat terlihat dengan jelas.
+""")
+
 if berkas:
     bgr = cv2.imdecode(np.frombuffer(berkas.getvalue(), np.uint8), cv2.IMREAD_COLOR)
     if bgr is None:
@@ -81,4 +98,4 @@ if berkas:
     with st.expander("Lihat tahapan pengolahan dan fitur"):
         for nama, gambar in tahapan.items():
             st.image(gambar, caption=nama)
-        st.dataframe(X)
+        st.text(X.T.to_string(header=False))
