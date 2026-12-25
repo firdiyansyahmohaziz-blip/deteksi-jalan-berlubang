@@ -68,8 +68,6 @@ st.write(
     "ekstraksi fitur tekstur menggunakan Gray Level Co-occurrence Matrix (GLCM), "
     "fitur bentuk, serta klasifikasi menggunakan algoritma K-Nearest Neighbors (KNN)."
 )
-st.caption("Prototipe tugas kuliah, dilatih dari 10 citra saja, jadi hasilnya bisa keliru.")
-
 berkas = st.file_uploader("Unggah foto jalan", type=["jpg", "jpeg", "png", "bmp", "webp"])
 
 st.markdown("""
